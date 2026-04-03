@@ -21,7 +21,7 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-w
+
         ViewPager2 pager = findViewById( R.id.viewpager );
         AndroidVersionsPagerAdapter avpAdapter = new
                 AndroidVersionsPagerAdapter(
@@ -31,7 +31,7 @@ w
         pager.setAdapter( avpAdapter );
 
     }
-  
+
 
 
 }
