@@ -22,16 +22,22 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        ViewPager2 pager = findViewById( R.id.viewpager );
-        AndroidVersionsPagerAdapter avpAdapter = new
-                AndroidVersionsPagerAdapter(
-                getSupportFragmentManager(), getLifecycle() );
-        pager.setOrientation(
-                ViewPager2.ORIENTATION_HORIZONTAL );
-        pager.setAdapter( avpAdapter );
+        if (savedInstanceState == null) {
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.mainFrag, new SplashPage())
+                    .commit();
+        }
+
+//        ViewPager2 pager = findViewById( R.id.viewpager );
+//        AndroidVersionsPagerAdapter avpAdapter = new
+//                AndroidVersionsPagerAdapter(
+//                getSupportFragmentManager(), getLifecycle() );
+//        pager.setOrientation(
+//                ViewPager2.ORIENTATION_HORIZONTAL );
+//        pager.setAdapter( avpAdapter );
+//
+//    }
+
 
     }
-
-
-
 }
