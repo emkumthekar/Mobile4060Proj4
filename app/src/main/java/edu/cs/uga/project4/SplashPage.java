@@ -35,6 +35,7 @@ public class SplashPage extends Fragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState ) {
         super.onViewCreated( view, savedInstanceState );
         Button startQuiz = view.findViewById(R.id.startQuiz);
+        Button resButton = view.findViewById(R.id.resButton);
 
         startQuiz.setOnClickListener(v -> {
             Fragment quizFrag = new QuizPageFrag();
@@ -44,12 +45,20 @@ public class SplashPage extends Fragment {
                     .addToBackStack(null)
                     .commit();
         });
+
+        resButton.setOnClickListener(v -> {
+            Fragment resFrag = new AllResultsPage();
+            requireActivity().getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.mainFrag, resFrag)
+                    .addToBackStack(null)
+                    .commit();
+        });
+
+
     }
 
-//    @Override
-//    public void onResume() {
-//        super.onResume();
-//        ((AppCompatActivity) getActivity()).getSupportActionBar().setTitle( getResources().getString( R.string.app_name ) );
-//    }
+
+
 }
 

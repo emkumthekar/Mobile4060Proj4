@@ -10,7 +10,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.viewpager2.widget.ViewPager2;
 
 public class MainActivity extends AppCompatActivity {
-
+public int savedQNum;
+public int savedQScore;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -21,6 +22,10 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        if (savedInstanceState != null) {
+            savedQNum = savedInstanceState.getInt("QNum", 0);
+            savedQScore = savedInstanceState.getInt("Score", 0);
+        }
 
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
@@ -28,16 +33,18 @@ public class MainActivity extends AppCompatActivity {
                     .commit();
         }
 
-//        ViewPager2 pager = findViewById( R.id.viewpager );
-//        AndroidVersionsPagerAdapter avpAdapter = new
-//                AndroidVersionsPagerAdapter(
-//                getSupportFragmentManager(), getLifecycle() );
-//        pager.setOrientation(
-//                ViewPager2.ORIENTATION_HORIZONTAL );
-//        pager.setAdapter( avpAdapter );
-//
-//    }
-
-
     }
+
+    @Override
+    protected void onSaveInstanceState(Bundle stateBundle) {
+        super.onSaveInstanceState(stateBundle);
+        stateBundle.putInt("QNum", savedQNum);
+        stateBundle.putInt("Score", savedQScore);
+
+    }//onsave
+
+
+
+
+
 }
