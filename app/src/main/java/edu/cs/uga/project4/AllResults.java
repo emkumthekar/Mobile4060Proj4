@@ -3,10 +3,7 @@ package edu.cs.uga.project4;
 public class AllResults {
     String date;
     int score;
-    public AllResults(String date, int score) {
-        this.date = date;
-        this.score = score;
-    }
+
 
     public int getScore() {
         return score;
