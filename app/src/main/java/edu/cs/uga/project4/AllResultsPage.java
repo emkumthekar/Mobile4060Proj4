@@ -8,9 +8,13 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.List;
+
 public class AllResultsPage extends Fragment {
     private RecyclerView recyclerView;
+
     private AllResultsAdapter recyclerAdapter;
+    private List<AllResults> resultList;
    // private SearchFragmentMenuProvider searchFragmentMenuProvider;
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
@@ -19,7 +23,7 @@ public class AllResultsPage extends Fragment {
         RecyclerView.LayoutManager layoutManager = new LinearLayoutManager(getActivity());
         recyclerView.setLayoutManager(layoutManager);
 
-        recyclerAdapter = new AllResultsAdapter(resultList);
+        recyclerAdapter = new AllResultsAdapter(getContext(), resultList);
         recyclerView.setAdapter( recyclerAdapter );
 
         // Once we have the RecyclerAdapter, provide it to our MenuProvider
