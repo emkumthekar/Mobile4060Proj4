@@ -1,19 +1,20 @@
 package edu.cs.uga.project4;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
  * This class represents a quiz object containing 6 questions
  */
-public class Quiz {
+public class Quiz implements Serializable {
     private List<Question> questions;
     private int currentScore;
-    private int questionsAnsweredSoFar;
-
+    private int questionsAnswered;
+    private static long serialVersionUID = 1L;
     public Quiz(List<Question> questions) {
         this.questions = questions;
         this.currentScore = 0;
-        this.questionsAnsweredSoFar = 0;
+        this.questionsAnswered = 0;
     }
     public List<Question> getQuestions() {
         return questions;
@@ -24,10 +25,14 @@ public class Quiz {
     public void setCurrentScore(int currentScore) {
         this.currentScore = currentScore;
     }
-    public int getQuestionsAnsweredSoFar() {
-        return questionsAnsweredSoFar;
+    public void incrementScore() {
+        currentScore++;
     }
-    public void setQuestionsAnsweredSoFar(int questionsAnsweredSoFar) {
-        this.questionsAnsweredSoFar = questionsAnsweredSoFar;
+    public void incrementQuestionsAnswered() {
+        questionsAnswered++;
     }
+    public int getQuestionsAnswered() {
+        return questionsAnswered;
+    }
+
 }
